@@ -1,0 +1,32 @@
+# Static checks: lint, GSettings schemas and translations (the extension has no automated tests).
+name: Check
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, schemas and translations
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: sudo apt-get update && sudo apt-get install -y gettext libglib2.0-dev-bin
+      - run: npm ci
+      - run: npx eslint extension
+      - run: glib-compile-schemas --strict --dry-run extension/schemas
+      - run: for po in po/*.po; do msgfmt --check -o /dev/null "$po"; done
