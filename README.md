@@ -1,5 +1,10 @@
 # Window Zones — GNOME Shell extension
 
+[![Check](https://github.com/euschi/gnome_window_zones_extension/actions/workflows/check.yml/badge.svg?branch=develop)](https://github.com/euschi/gnome_window_zones_extension/actions/workflows/check.yml?query=branch%3Adevelop)
+[![version](https://img.shields.io/github/v/tag/euschi/gnome_window_zones_extension?sort=date&label=version&color=blue)](https://github.com/euschi/gnome_window_zones_extension/tags)
+![GNOME Shell 49 | 50 | 51](https://img.shields.io/badge/GNOME%20Shell-49%20%7C%2050%20%7C%2051-blue)
+[![license](https://img.shields.io/github/license/euschi/gnome_window_zones_extension?label=license&color=blue)](LICENSE)
+
 Windows-style window management for GNOME: **vertical maximize with a double
 click on the resize border**, **zone layouts** like FancyZones / Snap Layouts
 (built-in plus your own, drawn in a visual editor), **Snap Assist**, **quarter
